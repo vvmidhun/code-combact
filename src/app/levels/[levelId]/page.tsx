@@ -9,12 +9,13 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { getLevel } from '@/lib/game/levels';
+import { getLevel, getAllLevels } from '@/lib/game/levels';
 import { PythonRunner, getPythonRunner } from '@/lib/game/PythonRunner';
 import { LocalStorage } from '@/lib/utils/storage';
 import type { Level, GameCommand } from '@/lib/game/types';
 import type { GameCanvasHandle } from '@/components/game/GameCanvas';
 import { CommandTooltip } from '@/components/ui/CommandTooltip';
+ 
 
 const GameCanvas = dynamic(
   () => import('@/components/game/GameCanvas').then((mod) => mod.GameCanvas),
